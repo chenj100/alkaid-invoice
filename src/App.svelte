@@ -380,6 +380,34 @@
               <span>Account Name</span>
               <span>{business.bankDetails.accountName}</span>
             </div>
+            {#if business.bankDetails.bankName}
+              <div>
+                <span>Bank Name</span>
+                <span>{business.bankDetails.bankName}</span>
+              </div>
+            {/if}
+            {#if business.bankDetails.swiftCode}
+              <div>
+                <span>SWIFT/BIC</span>
+                <span>{business.bankDetails.swiftCode}</span>
+              </div>
+            {/if}
+            {#if business.bankDetails.currency}
+              <div>
+                <span>Currency</span>
+                <span>{business.bankDetails.currency}</span>
+              </div>
+            {/if}
+            {#if business.bankDetails.bankAddress?.length}
+              <div>
+                <span>Bank Address</span>
+                <span>
+                  {#each business.bankDetails.bankAddress as line}
+                    {line}<br />
+                  {/each}
+                </span>
+              </div>
+            {/if}
           </div>
           <p class="tax-note">Please quote your invoice number {invoiceNumber} as reference.</p>
         </div>
